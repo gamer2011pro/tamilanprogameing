@@ -1,227 +1,390 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tamilan Pro Gaming | NFS & GTA Mods</title>
-  <meta name="description" content="Download NFS MW, GTA San Andreas mods. Tamilan Pro Gaming mods hub." />
-  <meta name="keywords" content="NFS MW mods, GTA mods, gaming mods, Tamil gaming" />
-  <meta name="author" content="Tamilan Pro Gaming" />
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #0f0f0f, #1a0033);
-      color: white;
-      text-align: center;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Tamilan Pro Gaming | TPG Studio Portal&lt;/title&gt;
+&lt;meta name="description" content="Tamilan Pro Gaming (TPG) is the independent game studio of Mithun. Enter the studio hub, explore the original TPG projects, the development desk and the gaming archive."&gt;
+&lt;meta name="author" content="Tamilan Pro Gaming"&gt;
+&lt;meta name="theme-color" content="#05070f"&gt;
+&lt;link rel="icon" href="logo.png"&gt;
+&lt;style&gt;
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#05070f;--panel:#0c1222;--cyan:#55eaff;--violet:#a78bfa;--text:#eef3ff;--muted:#a3b1cc;--line:#1d2942}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,#241356 0,transparent 60%),radial-gradient(900px 520px at -12% 28%,#06364a 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.intro-lock{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:60;background:var(--cyan);color:#04121a;padding:10px 16px;font-weight:700;border-radius:0 0 10px 0}
+.skip-link:focus{left:0;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-weight:700;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-2px);border-color:#55eaff88;box-shadow:0 10px 30px #0006;text-decoration:none}
+.btn-primary{background:linear-gradient(110deg,var(--cyan),var(--violet));color:#05121c;border-color:transparent}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{color:var(--cyan)}
+.intro{position:fixed;inset:0;z-index:50;background:#02030a;display:grid;place-items:center;padding:24px;text-align:center;overflow:hidden;transition:opacity .7s ease,visibility .7s ease}
+.intro::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 50% 50%,#0d2b45 0,transparent 45%),radial-gradient(circle at 50% 50%,#241356 0,transparent 62%);opacity:.65;pointer-events:none}
+.intro.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:12px;max-width:660px}
+.rings{position:absolute;top:50%;left:50%;translate:-50% -50%;width:min(470px,88vw);aspect-ratio:1;pointer-events:none}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid transparent;opacity:.6}
+.ring-1{border-color:#55eaff66;box-shadow:0 0 70px #55eaff30 inset;animation:spin 14s linear infinite}
+.ring-2{inset:12%;border-color:#a78bfa66;animation:spin 22s linear infinite reverse}
+.ring-3{inset:26%;border-style:dashed;border-color:#55eaff44;animation:spin 34s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.intro-logo{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 0 26px #55eaff88);animation:pulse 3.6s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 46px #a78bfa99);transform:translateY(-5px)}}
+.intro-eyebrow{margin:0;color:var(--cyan);letter-spacing:.34em;text-transform:uppercase;font-size:.68rem;font-weight:800}
+.intro-title{margin:0;font-size:clamp(4.2rem,20vw,9.5rem);line-height:.9;letter-spacing:-.06em;background:linear-gradient(120deg,var(--cyan),#ffffff 42%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-sub{margin:0;color:var(--muted)}
+.loader{width:min(300px,70vw);height:3px;background:#16203a;border-radius:99px;overflow:hidden;margin-top:8px}
+.loader span{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:load 2.4s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-115%)}100%{transform:translateX(365%)}}
+.intro-status{margin:0;color:var(--muted);font-size:.85rem;min-height:1.5em}
+.intro-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.nav{position:sticky;top:0;z-index:40;background:#05070fe8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:800;letter-spacing:.06em;font-size:.9rem}
+.brand:hover{text-decoration:none}
+.brand img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 14px #55eaff66)}
+.brand em{color:var(--cyan);font-style:normal}
+.nav-toggle{display:none;margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{padding:9px 12px;border-radius:10px;color:var(--muted);font-size:.88rem;font-weight:650}
+.nav-links a:hover{color:var(--cyan);background:#0e1729;text-decoration:none}
+.nav-links a[aria-current="true"]{color:var(--cyan);background:#0e1729}
+main{display:block}
+main:focus{outline:none}
+main section{padding:84px 0;scroll-margin-top:88px}
+.eyebrow{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin:0 0 10px}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.14;margin:0 0 12px}
+.lead{color:var(--muted);margin:0;max-width:70ch}
+.section-head{max-width:760px;margin-bottom:30px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.card{background:linear-gradient(150deg,#111a30ee,#0a0f1e);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 14px 34px #0005;transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);border-color:#55eaff55}
+.card h3{margin:6px 0 8px;font-size:1.12rem}
+.card p{color:var(--muted);margin:0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid #55eaff44;border-radius:99px;padding:4px 10px;margin:0 0 6px}
+.tag.warn{color:var(--violet);border-color:#a78bfa44}
+.status{display:block;margin-top:12px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.note{color:var(--muted);font-size:.86rem;margin-top:18px}
+.hero{padding:96px 0 70px}
+.hero-in{display:grid;gap:22px;max-width:820px}
+.hero h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.02;margin:0}
+.hero h1 span{background:linear-gradient(110deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.hero-stats{list-style:none;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:26px 0 0;padding:0}
+.hero-stats li{background:#0b1120cc;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hero-stats strong{display:block;font-size:1.02rem}
+.hero-stats span{color:var(--muted);font-size:.86rem}
+.hero-art{margin-top:34px;display:grid;place-items:center}
+.hero-logo{width:min(230px,55vw);filter:drop-shadow(0 0 40px #55eaff55)}
+.shot{width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:12px}
+.about-in{display:grid;gap:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
+@media (max-width:860px){
+.nav-toggle{display:inline-flex}
+.nav-in{flex-wrap:wrap;padding:12px 0}
+.nav-links{display:none;width:100%;flex-direction:column;gap:2px;margin-left:0;padding-bottom:6px}
+.nav-links.is-open{display:flex}
+.nav-links a{padding:11px 12px}
+main section{padding:60px 0}
+.hero{padding:64px 0 50px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.btn:hover,.card:hover{transform:none}
+}
+&lt;/style&gt;
+&lt;noscript&gt;&lt;style&gt;.intro{display:none}body{overflow:auto!important}&lt;/style&gt;&lt;/noscript&gt;
+&lt;/head&gt;
+&lt;body class="intro-lock"&gt;
+&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+
+&lt;div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle"&gt;
+&lt;div class="intro-inner"&gt;
+&lt;div class="rings" aria-hidden="true"&gt;&lt;span class="ring ring-1"&gt;&lt;/span&gt;&lt;span class="ring ring-2"&gt;&lt;/span&gt;&lt;span class="ring ring-3"&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;img class="intro-logo" src="logo.png" alt=""&gt;
+&lt;p class="intro-eyebrow"&gt;Tamilan Pro Gaming&lt;/p&gt;
+&lt;h1 class="intro-title" id="introTitle"&gt;TPG&lt;/h1&gt;
+&lt;p class="intro-sub"&gt;Cinematic studio portal&lt;/p&gt;
+&lt;div class="loader" aria-hidden="true"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;p class="intro-status" id="introStatus" role="status" aria-live="polite"&gt;Booting the studio...&lt;/p&gt;
+&lt;div class="intro-actions"&gt;
+&lt;button type="button" class="btn btn-primary" id="enterStudio"&gt;ENTER THE STUDIO&lt;/button&gt;
+&lt;button type="button" class="btn btn-ghost" id="skipIntro"&gt;Skip intro&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;header class="nav"&gt;
+&lt;div class="wrap nav-in"&gt;
+&lt;a class="brand" href="#home"&gt;&lt;img src="logo.png" alt="Tamilan Pro Gaming logo"&gt;&lt;span&gt;TAMILAN PRO &lt;em&gt;GAMING&lt;/em&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks"&gt;Menu&lt;/button&gt;
+&lt;nav class="nav-links" id="navLinks" aria-label="Primary"&gt;
+&lt;a href="#home"&gt;Home&lt;/a&gt;
+&lt;a href="#studio"&gt;Studio&lt;/a&gt;
+&lt;a href="#projects"&gt;Projects&lt;/a&gt;
+&lt;a href="#development"&gt;Development Desk&lt;/a&gt;
+&lt;a href="#archive"&gt;Gaming Archive&lt;/a&gt;
+&lt;a href="#about"&gt;About Mithun&lt;/a&gt;
+&lt;/nav&gt;
+&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main id="main" tabindex="-1"&gt;
+
+&lt;section id="home" class="hero" aria-labelledby="homeTitle"&gt;
+&lt;div class="wrap"&gt;
+&lt;div class="hero-in"&gt;
+&lt;p class="eyebrow"&gt;Tamilan Pro Gaming&lt;/p&gt;
+&lt;h1 id="homeTitle"&gt;A &lt;span&gt;cinematic&lt;/span&gt; game studio portal from Tamil Nadu.&lt;/h1&gt;
+&lt;p class="lead"&gt;TPG is the independent game studio of Mithun. Original worlds, original rules, and everything built in the open as it takes shape. This portal is the front door to the studio, the projects on the desk, and the games that shaped them.&lt;/p&gt;
+&lt;div class="hero-actions"&gt;
+&lt;a class="btn btn-primary" href="#projects"&gt;See the projects&lt;/a&gt;
+&lt;a class="btn" href="#about"&gt;About Mithun&lt;/a&gt;
+&lt;/div&gt;
+&lt;ul class="hero-stats"&gt;
+&lt;li&gt;&lt;strong&gt;Independent studio&lt;/strong&gt;&lt;span&gt;A solo effort by Mithun&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Original IP only&lt;/strong&gt;&lt;span&gt;TPG-owned worlds and ideas&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Early stage&lt;/strong&gt;&lt;span&gt;Concept and design work in progress&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="hero-art"&gt;&lt;img class="hero-logo" src="logo.png" alt="Tamilan Pro Gaming emblem"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="studio" aria-labelledby="studioTitle"&gt;
+&lt;div class="wrap"&gt;
+&lt;div class="section-head"&gt;
+&lt;p class="eyebrow"&gt;01 / Studio&lt;/p&gt;
+&lt;h2 id="studioTitle"&gt;Inside Tamilan Pro Gaming.&lt;/h2&gt;
+&lt;p class="lead"&gt;TPG exists to build original game worlds. Nothing on this page is a release, a demo, or a playable build - what you see here is the direction of travel and the work being done behind it.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="grid"&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Focus&lt;/span&gt;
+&lt;h3&gt;What TPG makes&lt;/h3&gt;
+&lt;p&gt;Original, story-led games: a sci-fi survival world, an open-world driving project rooted in Tamil Nadu, and a planned facility-based concept. Every title carries the TPG name.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Method&lt;/span&gt;
+&lt;h3&gt;How the studio works&lt;/h3&gt;
+&lt;p&gt;One small team, four disciplines: world design, art pipeline, engineering, and production and testing. Each project moves through concept, greybox, art pass and playtest before anything is called finished.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Tooling&lt;/span&gt;
+&lt;h3&gt;What is on the desk&lt;/h3&gt;
+&lt;p&gt;Unity 6 with C# is the primary engine target, supported by a lightweight asset pipeline and a hardware setup that keeps iteration fast rather than flashy.&lt;/p&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;p class="note"&gt;Status notes across this site describe intent and current focus only. No TPG project has a public build, release date, or completed feature list at this time.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="projects" aria-labelledby="projectsTitle"&gt;
+&lt;div class="wrap"&gt;
+&lt;div class="section-head"&gt;
+&lt;p class="eyebrow"&gt;02 / Projects&lt;/p&gt;
+&lt;h2 id="projectsTitle"&gt;Original TPG projects.&lt;/h2&gt;
+&lt;p class="lead"&gt;Three projects sit under the TPG banner. Two are in concept and early design. The third is planned and its details are still pending.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="grid"&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Unity 6 / C#&lt;/span&gt;
+&lt;h3&gt;TPG - The Lost Planet&lt;/h3&gt;
+&lt;p&gt;A sci-fi survival adventure set on Veyrath, a world TPG is designing from the ground up. The concept centres on exploration, scarcity, and slowly building a foothold on a planet that does not want to be tamed. Targeted at Unity 6 with C# tooling.&lt;/p&gt;
+&lt;span class="status"&gt;Status: concept and early design. No playable build is public.&lt;/span&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Open-world driving&lt;/span&gt;
+&lt;h3&gt;TPG Dustline&lt;/h3&gt;
+&lt;p&gt;An open-world driving project inspired by Tamil Nadu roads and driving culture - heat, dust, highway runs, and town strips. The focus is on the feel of a familiar landscape opened up into a drivable world.&lt;/p&gt;
+&lt;span class="status"&gt;Status: concept and early design. No playable build is public.&lt;/span&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag warn"&gt;Planned - details pending&lt;/span&gt;
+&lt;h3&gt;TPG Lost Facility&lt;/h3&gt;
+&lt;p&gt;A planned project in the TPG universe. It is recorded here as a planned title only; details are pending and will be published here when they are ready to share.&lt;/p&gt;
+&lt;span class="status"&gt;Status: planned. No details, scope, or schedule to report.&lt;/span&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="development" aria-labelledby="devTitle"&gt;
+&lt;div class="wrap"&gt;
+&lt;div class="section-head"&gt;
+&lt;p class="eyebrow"&gt;03 / Development desk&lt;/p&gt;
+&lt;h2 id="devTitle"&gt;How the work gets made.&lt;/h2&gt;
+&lt;p class="lead"&gt;Every TPG project runs through the same four lanes. This is the desk where the ideas on the previous screen are turned into something playable.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="grid"&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Lane 01&lt;/span&gt;
+&lt;h3&gt;World design&lt;/h3&gt;
+&lt;p&gt;Setting, lore, space and rhythm. Each world gets a location brief, a traversal plan, and a progression curve before geometry is committed. For Veyrath the brief is survival under pressure; for Dustline it is a landscape that rewards knowing the road.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Lane 02&lt;/span&gt;
+&lt;h3&gt;Art pipeline&lt;/h3&gt;
+&lt;p&gt;Concept blockout, greybox, then a material and lighting pass. Assets are built to a shared naming and scale convention so scenes can be re-lit and re-used without a rebuild. Everything stays lightweight enough to run on modest hardware.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Lane 03&lt;/span&gt;
+&lt;h3&gt;Engineering&lt;/h3&gt;
+&lt;p&gt;Unity 6 and C#: systems for interaction, save state, and world streaming, plus the tooling that keeps iteration short. Small, testable modules first - the goal is a codebase that survives the next design change.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;span class="tag"&gt;Lane 04&lt;/span&gt;
+&lt;h3&gt;Production and testing&lt;/h3&gt;
+&lt;p&gt;Scope is tracked in short cycles with a visible list of what is in and what is out. Playtests check controls, readability, and performance before a feature is treated as done, and findings feed straight back into the next cycle.&lt;/p&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="archive" aria-labelledby="archiveTitle"&gt;
+&lt;div class="wrap"&gt;
+&lt;div class="section-head"&gt;
+&lt;p class="eyebrow"&gt;04 / Gaming archive&lt;/p&gt;
+&lt;h2 id="archiveTitle"&gt;Games Mithun enjoys.&lt;/h2&gt;
+&lt;p class="lead"&gt;A shelf of favourites from Mithun's own gaming history. These are games he has played and enjoyed - they are &lt;strong&gt;not&lt;/strong&gt; TPG-developed games, and no TPG project is presented here.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="grid"&gt;
+&lt;article class="card"&gt;
+&lt;img class="shot" src="nfsmw.jpg" alt="Cover art for Need for Speed: Most Wanted (2005)"&gt;
+&lt;h3&gt;Need for Speed: Most Wanted (2005)&lt;/h3&gt;
+&lt;p&gt;Blacklist racing and long street-racing memories. A formative title for the driving side of TPG Dustline.&lt;/p&gt;
+&lt;span class="status"&gt;Fan favourite - not a TPG title&lt;/span&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;img class="shot" src="nfscarbon.jpg" alt="Cover art for Need for Speed: Carbon"&gt;
+&lt;h3&gt;Need for Speed: Carbon&lt;/h3&gt;
+&lt;p&gt;Night races and canyon challenges, with a mood and palette that shaped a lot of the studio's lighting studies.&lt;/p&gt;
+&lt;span class="status"&gt;Fan favourite - not a TPG title&lt;/span&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;img class="shot" src="nfsmw2012.jpg" alt="Cover art for Need for Speed: Most Wanted (2012)"&gt;
+&lt;h3&gt;Need for Speed: Most Wanted (2012)&lt;/h3&gt;
+&lt;p&gt;Open-world racing and high-speed pursuits across a shared map.&lt;/p&gt;
+&lt;span class="status"&gt;Fan favourite - not a TPG title&lt;/span&gt;
+&lt;/article&gt;
+&lt;article class="card"&gt;
+&lt;img class="shot" src="gtasa.jpg" alt="Cover art for Grand Theft Auto: San Andreas"&gt;
+&lt;h3&gt;Grand Theft Auto: San Andreas&lt;/h3&gt;
+&lt;p&gt;An iconic open-world adventure, and a lasting reference for how much freedom a world can hand a player.&lt;/p&gt;
+&lt;span class="status"&gt;Fan favourite - not a TPG title&lt;/span&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;p class="note"&gt;Images are existing site assets used for reference only. All title names and artwork belong to their respective owners.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="about" aria-labelledby="aboutTitle"&gt;
+&lt;div class="wrap about-in"&gt;
+&lt;div class="section-head"&gt;
+&lt;p class="eyebrow"&gt;05 / About&lt;/p&gt;
+&lt;h2 id="aboutTitle"&gt;About Mithun.&lt;/h2&gt;
+&lt;p class="lead"&gt;Mithun is the founder and creator behind Tamilan Pro Gaming - gamer, creator and developer. The full profile, including the PC setup, gaming history and the project list, lives on the dedicated About page.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="actions"&gt;
+&lt;a class="btn btn-primary" href="about.html"&gt;Open the About Mithun page&lt;/a&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+
+&lt;footer class="footer"&gt;
+&lt;div class="wrap"&gt;
+&lt;p&gt;&amp;copy; 2026 Tamilan Pro Gaming - built by Mithun. &lt;a href="about.html"&gt;About Mithun&lt;/a&gt; &amp;middot; &lt;a href="#home"&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+(function () {
+  var intro = document.getElementById('intro');
+  var enterBtn = document.getElementById('enterStudio');
+  var skipBtn = document.getElementById('skipIntro');
+  var statusEl = document.getElementById('introStatus');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var autoTimer = null;
+
+  function closeIntro() {
+    if (!intro || intro.classList.contains('is-hidden')) { return; }
+    intro.classList.add('is-hidden');
+    intro.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('intro-lock');
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    var main = document.getElementById('main');
+    if (main) { main.focus({ preventScroll: true }); }
+  }
+
+  if (intro) {
+    if (reduceMotion) {
+      if (statusEl) { statusEl.textContent = 'Reduced motion is on - intro skipped.'; }
+      closeIntro();
+    } else {
+      autoTimer = setTimeout(closeIntro, 6000);
     }
+  }
+  if (enterBtn) { enterBtn.addEventListener('click', closeIntro); }
+  if (skipBtn) { skipBtn.addEventListener('click', closeIntro); }
 
-    nav {
-      background: black;
-      padding: 10px;
-    }
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
 
-    nav a {
-      color: cyan;
-      margin: 10px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+  function closeMenu() {
+    if (!links || !toggle) { return; }
+    links.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
 
-    .logo {
-      width: 150px;
-      margin-top: 20px;
-      filter: drop-shadow(0 0 15px cyan);
-    }
+  if (toggle &amp;&amp; links) {
+    toggle.addEventListener('click', function () {
+      var isOpen = links.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    links.addEventListener('click', function (event) {
+      if (event.target &amp;&amp; event.target.tagName === 'A') { closeMenu(); }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { closeMenu(); }
+    });
+  }
 
-    header {
-      font-size: 35px;
-      padding: 10px;
-      color: #00ffff;
-      text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
-    }
+  var navAnchors = links ? links.querySelectorAll('a[href^="#"]') : [];
+  var watched = [];
+  Array.prototype.forEach.call(navAnchors, function (anchor) {
+    var target = document.querySelector(anchor.getAttribute('href'));
+    if (target) { watched.push({ anchor: anchor, target: target }); }
+  });
 
-    .game-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 22px;
-      padding: 20px;
-    }
-
-    .game-card {
-      background: rgba(0,0,0,0.7);
-      padding: 15px;
-      width: 260px;
-      border-radius: 15px;
-      box-shadow: 0 0 15px #ff00ff;
-      transition: 0.3s;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .game-card:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 25px cyan;
-    }
-
-    .game-card img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
-    button {
-      padding: 10px 20px;
-      background: linear-gradient(45deg, #ff00ff, #00ffff);
-      border: none;
-      color: black;
-      font-weight: bold;
-      cursor: pointer;
-      border-radius: 20px;
-    }
-
-    button:hover {
-      box-shadow: 0 0 15px white;
-    }
-
-    .comment-box {
-      margin: 40px;
-    }
-
-    input, textarea {
-      width: 70%;
-      padding: 10px;
-      margin: 10px;
-      border-radius: 10px;
-      border: none;
-    }
-
-    .comment {
-      background: rgba(255,255,255,0.1);
-      padding: 10px;
-      margin: 10px auto;
-      width: 70%;
-      border-radius: 10px;
-      box-shadow: 0 0 10px #00ffff;
-    }
-  </style>
-</head>
-<body>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#">Games</a>
-    <a href="#">Contact</a>
-  </nav>
-
-  <img src="logo.png" class="logo" alt="Tamilan Pro Gaming Logo" />
-
-  <header>🔥 Tamilan Pro Gaming 🎮</header>
-
-  <h2>Neon Anime Gaming Hub</h2>
-
-  <div style="margin:20px;">
-    <input
-      type="text"
-      id="searchBar"
-      placeholder="🔍 Search Games..."
-      onkeyup="searchGames()"
-      style="width:80%;max-width:500px;padding:12px;font-size:16px;border:2px solid cyan;border-radius:30px;background:#111;color:#fff;outline:none;box-shadow:0 0 15px cyan;"
-    />
-  </div>
-
-  <script>
-    function searchGames() {
-      const input = document.getElementById('searchBar').value.toLowerCase();
-      const games = document.getElementsByClassName('game-card');
-
-      for (let i = 0; i < games.length; i++) {
-        const title = games[i].getElementsByTagName('h3')[0];
-        const match = title.innerHTML.toLowerCase().includes(input);
-        games[i].style.display = match ? 'block' : 'none';
-      }
-    }
-  </script>
-
-  <div class="game-container">
-    <div class="game-card">
-      <img src="nfsmw.jpg" alt="NFS MW 2005" />
-      <h3>NFS MW 2005</h3>
-      <p>Classic blacklist racing with intense police chases.</p>
-      <a href="https://mega.nz/file/tQdzGbzQ#2Cas5-KhfyIOoScmQXZMWAPNhwGelUhY4l0_DLRBdJk" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-
-    <div class="game-card">
-      <img src="nfscarbon.jpg" alt="NFS Carbon" />
-      <h3>NFS Carbon</h3>
-      <p>Night racing with canyon battles.</p>
-      <a href="https://www.ea.com/games/need-for-speed" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-
-    <div class="game-card">
-      <img src="nfsmw2012.jpg" alt="NFS MW 2012" />
-      <h3>NFS MW 2012</h3>
-      <p>Fast open world racing experience.</p>
-      <a href="https://mega.nz/file/EFtgGIoQ#zNb7Xw0xn0EtXZXHgLdueloEURG1K_QTHG-p-WiJb48" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-
-    <div class="game-card">
-      <img src="gtasa.jpg" alt="GTA San Andreas" />
-      <h3>GTA San Andreas</h3>
-      <p>Legendary open world action game.</p>
-      <a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-
-    <div class="game-card">
-      <img src="logo.png" alt="GTA V" />
-      <h3>GTA V</h3>
-      <p>Ultimate open-world action adventure.</p>
-      <a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-
-    <div class="game-card">
-      <img src="logo.png" alt="GTA IV" />
-      <h3>GTA IV</h3>
-      <p>Liberty City crime adventure.</p>
-      <a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-
-    <div class="game-card">
-      <img src="logo.png" alt="GTA Vice City" />
-      <h3>GTA Vice City</h3>
-      <p>80s open-world classic.</p>
-      <a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-
-    <div class="game-card">
-      <img src="logo.png" alt="GTA III" />
-      <h3>GTA III</h3>
-      <p>The game that started the modern GTA series.</p>
-      <a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">
-        <button>Download</button>
-      </a>
-    </div>
-  </div>
-
-  <div class="comment-box">
-    <h3>Community Comments</h3>
-    <div class="comment">🔥 Love the neon gaming style!</div>
-    <div class="comment">🎮 Best NFS and GTA mod hub.</div>
-    <div class="comment">💥 Clean and fast gaming portal.</div>
-  </div>
-</body>
-</html>
+  if ('IntersectionObserver' in window &amp;&amp; watched.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        watched.forEach(function (item) {
+          if (item.target !== entry.target) { return; }
+          if (entry.isIntersecting) {
+            item.anchor.setAttribute('aria-current', 'true');
+          } else {
+            item.anchor.removeAttribute('aria-current');
+          }
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    watched.forEach(function (item) { observer.observe(item.target); });
+  }
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
